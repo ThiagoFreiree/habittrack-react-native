@@ -1,112 +1,230 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useFocusEffect } from '@react-navigation/native';
+import { useCallback, useState } from 'react';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
-import { Collapsible } from '@/components/ui/collapsible';
-import { ExternalLink } from '@/components/external-link';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Fonts } from '@/constants/theme';
+type Habito = {
+  id: string;
+  nome: string;
+  feito: boolean;
+};
 
-export default function TabTwoScreen() {
+type DiaSemana = {
+  key: string;
+  label: string;
+  done: boolean;
+};
+
+type DadosSalvos = {
+  habitos: Habito[];
+  semana: DiaSemana[];
+};
+
+const STORAGE_KEY = 'habittrack:dados';
+
+const cores = {
+  fundo: '#eef3ff',
+  blobA: '#d7e5ff',
+  blobB: '#ffe3c7',
+  texto: '#1b2533',
+  textoSuave: '#687585',
+  card: '#eaf0ff',
+  destaque: '#0b66ff',
+  borda: '#c8d7f0',
+};
+
+export default function ResumoScreen() {
+  const [habitosConcluidos, setHabitosConcluidos] = useState(0);
+  const [totalHabitos, setTotalHabitos] = useState(0);
+  const [diasFeitos, setDiasFeitos] = useState(0);
+
+  useFocusEffect(
+    useCallback(() => {
+      async function carregarResumo() {
+        try {
+          const salvo = await AsyncStorage.getItem(STORAGE_KEY);
+          if (!salvo) return;
+
+          const parseado = JSON.parse(salvo) as DadosSalvos | Habito[];
+
+          if (Array.isArray(parseado)) {
+            const concluidos = parseado.filter((h) => h.feito).length;
+            setHabitosConcluidos(concluidos);
+            setTotalHabitos(parseado.length);
+            setDiasFeitos(0);
+            return;
+          }
+
+          const habitos = Array.isArray(parseado.habitos) ? parseado.habitos : [];
+          const semana = Array.isArray(parseado.semana) ? parseado.semana : [];
+
+          setHabitosConcluidos(habitos.filter((h) => h.feito).length);
+          setTotalHabitos(habitos.length);
+          setDiasFeitos(semana.filter((d) => d.done).length);
+        } catch {
+          setHabitosConcluidos(0);
+          setTotalHabitos(0);
+          setDiasFeitos(0);
+        }
+      }
+
+      carregarResumo();
+    }, [])
+  );
+
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#D0D0D0', dark: '#353636' }}
-      headerImage={
-        <IconSymbol
-          size={310}
-          color="#808080"
-          name="chevron.left.forwardslash.chevron.right"
-          style={styles.headerImage}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText
-          type="title"
-          style={{
-            fontFamily: Fonts.rounded,
-          }}>
-          Explore
-        </ThemedText>
-      </ThemedView>
-      <ThemedText>This app includes example code to help you get started.</ThemedText>
-      <Collapsible title="File-based routing">
-        <ThemedText>
-          This app has two screens:{' '}
-          <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> and{' '}
-          <ThemedText type="defaultSemiBold">app/(tabs)/explore.tsx</ThemedText>
-        </ThemedText>
-        <ThemedText>
-          The layout file in <ThemedText type="defaultSemiBold">app/(tabs)/_layout.tsx</ThemedText>{' '}
-          sets up the tab navigator.
-        </ThemedText>
-        <ExternalLink href="https://docs.expo.dev/router/introduction">
-          <ThemedText type="link">Learn more</ThemedText>
-        </ExternalLink>
-      </Collapsible>
-      <Collapsible title="Android, iOS, and web support">
-        <ThemedText>
-          You can open this project on Android, iOS, and the web. To open the web version, press{' '}
-          <ThemedText type="defaultSemiBold">w</ThemedText> in the terminal running this project.
-        </ThemedText>
-      </Collapsible>
-      <Collapsible title="Images">
-        <ThemedText>
-          For static images, you can use the <ThemedText type="defaultSemiBold">@2x</ThemedText> and{' '}
-          <ThemedText type="defaultSemiBold">@3x</ThemedText> suffixes to provide files for
-          different screen densities
-        </ThemedText>
-        <Image
-          source={require('@/assets/images/react-logo.png')}
-          style={{ width: 100, height: 100, alignSelf: 'center' }}
-        />
-        <ExternalLink href="https://reactnative.dev/docs/images">
-          <ThemedText type="link">Learn more</ThemedText>
-        </ExternalLink>
-      </Collapsible>
-      <Collapsible title="Light and dark mode components">
-        <ThemedText>
-          This template has light and dark mode support. The{' '}
-          <ThemedText type="defaultSemiBold">useColorScheme()</ThemedText> hook lets you inspect
-          what the user&apos;s current color scheme is, and so you can adjust UI colors accordingly.
-        </ThemedText>
-        <ExternalLink href="https://docs.expo.dev/develop/user-interface/color-themes/">
-          <ThemedText type="link">Learn more</ThemedText>
-        </ExternalLink>
-      </Collapsible>
-      <Collapsible title="Animations">
-        <ThemedText>
-          This template includes an example of an animated component. The{' '}
-          <ThemedText type="defaultSemiBold">components/HelloWave.tsx</ThemedText> component uses
-          the powerful{' '}
-          <ThemedText type="defaultSemiBold" style={{ fontFamily: Fonts.mono }}>
-            react-native-reanimated
-          </ThemedText>{' '}
-          library to create a waving hand animation.
-        </ThemedText>
-        {Platform.select({
-          ios: (
-            <ThemedText>
-              The <ThemedText type="defaultSemiBold">components/ParallaxScrollView.tsx</ThemedText>{' '}
-              component provides a parallax effect for the header image.
-            </ThemedText>
-          ),
-        })}
-      </Collapsible>
-    </ParallaxScrollView>
+    <ScrollView style={styles.fundo} contentContainerStyle={styles.container}>
+      <View style={styles.blobA} />
+      <View style={styles.blobB} />
+
+      <Text style={styles.titulo}>Resumo do Projeto</Text>
+      <Text style={styles.subtitulo}>
+        Aplicativo mobile para acompanhamento de habitos diarios com foco em consistencia.
+      </Text>
+
+      <View style={styles.kpiRow}>
+        <View style={styles.kpiCard}>
+          <Text style={styles.kpiValue}>{habitosConcluidos}</Text>
+          <Text style={styles.kpiLabel}>Habitos concluidos hoje</Text>
+        </View>
+        <View style={styles.kpiCard}>
+          <Text style={styles.kpiValue}>{diasFeitos}/7</Text>
+          <Text style={styles.kpiLabel}>Dias marcados na semana</Text>
+        </View>
+      </View>
+
+      <View style={styles.card}>
+        <Text style={styles.cardTitulo}>Objetivo</Text>
+        <Text style={styles.cardTexto}>
+          Ajudar o usuario a visualizar progresso diario de forma simples e intuitiva, reduzindo friccao
+          no registro de tarefas.
+        </Text>
+      </View>
+
+      <View style={styles.card}>
+        <Text style={styles.cardTitulo}>Funcionalidades atuais</Text>
+        <Text style={styles.item}>- Lista de habitos do dia</Text>
+        <Text style={styles.item}>- Marcacao rapida de conclusao</Text>
+        <Text style={styles.item}>- Campo semanal com 7 dias</Text>
+        <Text style={styles.item}>- Persistencia local no dispositivo</Text>
+        <Text style={styles.item}>- Barra de progresso e metricas</Text>
+      </View>
+
+      <View style={styles.card}>
+        <Text style={styles.cardTitulo}>Status atual</Text>
+        <Text style={styles.item}>- Total de habitos cadastrados: {totalHabitos}</Text>
+        <Text style={styles.item}>- Total concluido hoje: {habitosConcluidos}</Text>
+        <Text style={styles.item}>- Consistencia semanal: {diasFeitos}/7</Text>
+      </View>
+
+      <View style={styles.selo}>
+        <Text style={styles.seloTexto}>Projeto academico - ultimo semestre</Text>
+      </View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  headerImage: {
-    color: '#808080',
-    bottom: -90,
-    left: -35,
-    position: 'absolute',
+  fundo: {
+    flex: 1,
+    backgroundColor: cores.fundo,
   },
-  titleContainer: {
+  container: {
+    padding: 20,
+    paddingTop: 24,
+    paddingBottom: 28,
+  },
+  blobA: {
+    position: 'absolute',
+    width: 220,
+    height: 220,
+    borderRadius: 999,
+    top: -80,
+    right: -70,
+    backgroundColor: cores.blobA,
+    opacity: 0.75,
+  },
+  blobB: {
+    position: 'absolute',
+    width: 180,
+    height: 180,
+    borderRadius: 999,
+    bottom: -70,
+    left: -60,
+    backgroundColor: cores.blobB,
+    opacity: 0.75,
+  },
+  titulo: {
+    fontSize: 30,
+    fontWeight: '800',
+    color: cores.texto,
+  },
+  subtitulo: {
+    marginTop: 6,
+    marginBottom: 16,
+    fontSize: 14,
+    lineHeight: 20,
+    color: cores.textoSuave,
+  },
+  kpiRow: {
     flexDirection: 'row',
-    gap: 8,
+    gap: 10,
+    marginBottom: 12,
+  },
+  kpiCard: {
+    flex: 1,
+    backgroundColor: '#dfe9ff',
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: cores.borda,
+    padding: 12,
+  },
+  kpiValue: {
+    fontSize: 22,
+    fontWeight: '900',
+    color: '#1d4fb8',
+  },
+  kpiLabel: {
+    marginTop: 4,
+    fontSize: 12,
+    fontWeight: '600',
+    color: cores.textoSuave,
+  },
+  card: {
+    backgroundColor: cores.card,
+    borderRadius: 14,
+    padding: 14,
+    marginBottom: 12,
+    borderWidth: 1,
+    borderColor: cores.borda,
+  },
+  cardTitulo: {
+    fontSize: 16,
+    fontWeight: '700',
+    color: cores.texto,
+    marginBottom: 8,
+  },
+  cardTexto: {
+    fontSize: 14,
+    lineHeight: 20,
+    color: cores.textoSuave,
+  },
+  item: {
+    fontSize: 14,
+    color: cores.textoSuave,
+    marginBottom: 4,
+  },
+  selo: {
+    marginTop: 8,
+    backgroundColor: '#eaf2ff',
+    borderRadius: 999,
+    alignSelf: 'flex-start',
+    paddingVertical: 8,
+    paddingHorizontal: 14,
+  },
+  seloTexto: {
+    color: cores.destaque,
+    fontWeight: '700',
+    fontSize: 12,
   },
 });
