@@ -1,50 +1,125 @@
-# Welcome to your Expo app 👋
+# HabitTrack - React Native
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+📱 **HabitTrack** é um aplicativo mobile desenvolvido com **React Native** que permite aos usuários acompanhar seus hábitos diários e melhorar sua produtividade e organização.
 
-## Get started
+Este projeto foi desenvolvido como **trabalho acadêmico**, com o objetivo de aplicar conceitos de desenvolvimento mobile, interface de usuário e organização de código utilizando tecnologias modernas.
 
-1. Install dependencies
+---
 
-   ```bash
-   npm install
-   ```
+# 🎯 Objetivo do Projeto
 
-2. Start the app
+O objetivo do HabitTrack é ajudar os usuários a:
 
-   ```bash
-   npx expo start
-   ```
+* Criar e gerenciar hábitos diários
+* Acompanhar o progresso ao longo do tempo
+* Desenvolver disciplina e consistência
+* Melhorar a produtividade e o autocontrole
 
-In the output, you'll find options to open the app in a
+Além disso, o projeto foi criado para praticar o desenvolvimento de aplicações mobile utilizando **React Native**.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+---
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+# 🚀 Tecnologias Utilizadas
 
-## Get a fresh project
+Este projeto foi desenvolvido utilizando as seguintes tecnologias:
 
-When you're ready, run:
+* **React Native**
+* **JavaScript**
+* **Expo** (para execução do aplicativo)
+* **Node.js** (ambiente de desenvolvimento)
+* **Git e GitHub** (controle de versão)
+
+---
+
+# 📱 Funcionalidades
+
+O aplicativo possui funcionalidades como:
+
+✔ Criar novos hábitos
+✔ Marcar hábitos como concluídos
+✔ Visualizar progresso diário
+✔ Interface simples e intuitiva
+✔ Organização de tarefas e metas pessoais
+
+---
+
+# 🛠 Como Executar o Projeto
+
+### 1️⃣ Clonar o repositório
 
 ```bash
-npm run reset-project
+git clone https://github.com/ThiagoFreiree/habittrack-react-native.git
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+### 2️⃣ Acessar a pasta do projeto
 
-## Learn more
+```bash
+cd habittrack-react-native
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+### 3️⃣ Instalar as dependências
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+```bash
+npm install
+```
 
-## Join the community
+ou
 
-Join our community of developers creating universal apps.
+```bash
+yarn install
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+### 4️⃣ Executar o projeto
+
+```bash
+npx expo start
+```
+
+Depois disso, você pode:
+
+* Abrir no **Android Emulator**
+* Abrir no **iOS Simulator**
+* Escanear o **QR Code com o aplicativo Expo Go**
+
+---
+
+# 📂 Estrutura do Projeto
+
+Exemplo de organização do projeto:
+
+```
+habittrack-react-native
+│
+├── assets
+├── components
+├── screens
+├── navigation
+├── services
+├── App.js
+├── package.json
+└── README.md
+```
+
+---
+
+# 👨‍💻 Autor
+
+**Thiago Freire**
+
+Estudante de **Análise e Desenvolvimento de Sistemas**
+Desenvolvedor em formação focado em desenvolvimento mobile e front-end.
+
+GitHub:
+https://github.com/ThiagoFreiree
+
+---
+
+# 📚 Projeto Acadêmico
+
+Este projeto foi desenvolvido para fins **educacionais**, como parte de atividades acadêmicas na área de desenvolvimento de software.
+
+---
+
+# 📄 Licença
+
+Este projeto é apenas para fins educacionais.
